@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TempoFlow</title>
+    <style>
+        body{
+            font-family:sans-serif;
+            background:#f5f5f5;
+            margin:20px;
+            max-width:700px;
+            margin:auto;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:5px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:16px;
+            padding:20px;
+            margin-bottom:20px;
+            box-shadow:0 2px 8px rgba(0,0,0,.08);
+        }
+
+        label{
+            display:block;
+            margin-top:12px;
+            margin-bottom:6px;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            height:50px;
+            font-size:20px;
+            border:1px solid #ddd;
+            border-radius:10px;
+            padding:10px;
+            box-sizing:border-box;
+        }
+
+        .row{
+            display:flex;
+            gap:15px;
+        }
+
+        .row>div{
+            flex:1;
+        }
+
+        .previous{
+            color:#777;
+            font-size:14px;
+            background:none;
+            padding:0;
+            margin-top:10px;
+        }
+
+        .copyButton{
+            width:100%;
+            height:60px;
+            font-size:20px;
+            border:none;
+            border-radius:15px;
+            background:#007AFF;
+            color:white;
+            font-weight:bold;
+            cursor:pointer;
+        }
+        h2{
+            margin-top:0;
+            border-bottom:2px solid #eee;
+            padding-bottom:8px;
+        }
+
+        h3{
+            margin-top:25px;
+            margin-bottom:10px;
+            color:#444;
+        }
+
+        .section{
+            margin-bottom:20px;
+        }
+
+        .two-column{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:15px;
+        }
+
+        button:hover{
+            opacity:.9;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#007AFF;
+            box-shadow:0 0 5px rgba(0,122,255,.3);
+        }
+    </style>
+</head>
+<body>
+
+<h1>🍽️ TempoFlow</h1>
+<p class="subtitle">営業終了レポート</p>
+
+<div class="card">
+
+    <h2>【本日納品】</h2>
+
+    <label>和ロース</label>
+    <input type="number" id="deliveryWaLoin">
+
+    <label>和フィレ</label>
+    <input type="number" id="deliveryWaFillet">
+
+    <label>JXロース</label>
+    <input type="number" id="deliveryJxLoin">
+
+    <label>林ロース</label>
+    <input type="number" id="deliveryHayashiLoin">
+
+</div>
+
+<div class="card">
+
+    <h2>【営業終了時点在庫】</h2>
+
+    <h3>和ロース</h3>
+
+    <div class="row">
+        <div>
+            <label>掃除前</label>
+            <input type="number" id="waLoinBefore">
+        </div>
+
+        <div>
+            <label>掃除後</label>
+            <input type="number" id="waLoinAfter">
+        </div>
+    </div>
+
+    <h3>和フィレ</h3>
+
+    <div class="row">
+        <div>
+            <label>掃除前</label>
+            <input type="number" id="waFilletBefore">
+        </div>
+
+        <div>
+            <label>掃除後</label>
+            <input type="number" id="waFilletAfter">
+        </div>
+    </div>
+
+    <h3>JXロース</h3>
+
+    <div class="row">
+        <div>
+            <label>掃除前</label>
+            <input type="number" id="jxLoinBefore">
+        </div>
+
+        <div>
+            <label>掃除後</label>
+            <input type="number" id="jxLoinAfter">
+        </div>
+    </div>
+
+    <h3>林ロース</h3>
+
+    <div class="row">
+        <div>
+            <label>掃除前</label>
+            <input type="number" id="hayashiLoinBefore">
+        </div>
+
+        <div>
+            <label>掃除後</label>
+            <input type="number" id="hayashiLoinAfter">
+        </div>
+    </div>
+
+    <h3>林フィレ</h3>
+
+    <div class="row">
+        <div>
+            <label>掃除前</label>
+            <input type="number" id="hayashiFilletBefore">
+        </div>
+
+        <div>
+            <label>掃除後</label>
+            <input type="number" id="hayashiFilletAfter">
+        </div>
+    </div>
+    <div class="card">
+
+        <h2>【営業終了時点切り出し数】</h2>
+
+        <label>和ロース160g</label>
+        <input type="number" id="waLoin160">
+
+        <label>和ロース130g</label>
+        <input type="number" id="waLoin130">
+
+        <label>和リブ200g</label>
+        <input type="number" id="waRib200">
+
+        <label>和フィレ60g</label>
+        <input type="number" id="waFillet60">
+
+        <label>JXロース160g</label>
+        <input type="number" id="jxLoin160">
+
+        <label>JXリブ200g</label>
+        <input type="number" id="jxRib200">
+
+        <label>林ロース160g</label>
+        <input type="number" id="hayashiLoin160">
+
+        <label>林リブ200g</label>
+        <input type="number" id="hayashiRib200">
+
+    </div>
+    <div class="card">
+
+        <h2>【薬味等営業終了後在庫】</h2>
+
+        <label>パン粉</label>
+        <input type="number" id="breadcrumbs">
+
+        <div id="prevBreadcrumbs" class="previous"></div>
+
+        <label>米(kg)</label>
+        <input type="number" id="rice">
+        <div id="prevRice" class="previous"></div>
+
+        <label>あげがらし</label>
+        <input type="number" id="chili">
+        <div id="prevChili" class="previous"></div>
+
+        <label>イチジク</label>
+        <input type="number" id="fig">
+        <div id="prevFig" class="previous"></div>
+
+        <label>人参ドレ</label>
+        <input type="number" id="dressing">
+        <div id="prevDressing" class="previous"></div>
+
+        <label>打ち粉</label>
+        <input type="number" id="batter">
+        <div id="prevBatter" class="previous"></div>
+
+        <label>明太子</label>
+        <input type="number" id="mentaiko">
+        <div id="prevMentaiko" class="previous"></div>
+
+        <label>カレー</label>
+        <input type="number" id="curry">
+        <div id="prevCurry" class="previous"></div>
+
+        <label>福神漬け</label>
+        <input type="number" id="pickle">
+        <div id="prevPickle" class="previous"></div>
+
+    </div>
+    <div class="card">
+
+        <h2>【パン粉状況報告】</h2>
+
+        <div class="row">
+            <div>
+                <label>賞味期限①</label>
+                <input type="text" id="breadcrumbsDate1" placeholder="5/22">
+            </div>
+
+            <div>
+                <label>冷蔵①</label>
+                <input type="number" id="breadcrumbsStock1">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label>賞味期限②</label>
+                <input type="text" id="breadcrumbsDate2" placeholder="5/23">
+            </div>
+
+            <div>
+                <label>冷蔵②</label>
+                <input type="number" id="breadcrumbsStock2">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label>賞味期限③</label>
+                <input type="text" id="breadcrumbsDate3" placeholder="5/24">
+            </div>
+
+            <div>
+                <label>冷蔵③</label>
+                <input type="number" id="breadcrumbsStock3">
+            </div>
+        </div>
+
+    </div>
+    <div class="card">
+
+        <h2>【Google件数】</h2>
+
+        <label>Google口コミ（今日）</label>
+        <input type="number" id="googleToday">
+        <div id="prevGoogleToday" class="previous"></div>
+
+        <label>キャンペーン提供数</label>
+        <input type="number" id="campaignCount">
+        <div id="prevCampaignCount" class="previous"></div>
+
+        <label>アイス在庫</label>
+        <input type="number" id="iceStock">
+        <div id="prevIceStock" class="previous"></div>
+
+    </div>
+</div>
+
+<button class="copyButton" onclick="copyReport()">
+    📋 LINE報告をコピー
+</button>
+
+<script>
+    let previous = {};
+    function getValue(id) {
+        const value = document.getElementById(id).value;
+        return value === "" ? 0 : value;
+    }
+    fetch("/report")
+        .then(response => response.json())
+        .then(data => {
+
+            document.getElementById("prevWaLoinAfter").textContent =
+                data.prevWaLoinAfter ?? "-";
+
+        });
+    fetch("/previous")
+        .then(response => response.json())
+        .then(data => {
+
+            previous = data;
+
+            document.getElementById("prevBreadcrumbs").textContent = `前日：${previous.breadcrumbs}`;
+            document.getElementById("prevRice").textContent = `前日：${previous.rice}`;
+            document.getElementById("prevChili").textContent = `前日：${previous.chili}`;
+            document.getElementById("prevFig").textContent = `前日：${previous.fig}`;
+            document.getElementById("prevDressing").textContent = `前日：${previous.dressing}`;
+            document.getElementById("prevBatter").textContent = `前日：${previous.batter}`;
+            document.getElementById("prevMentaiko").textContent = `前日：${previous.mentaiko}`;
+            document.getElementById("prevCurry").textContent = `前日：${previous.curry}`;
+            document.getElementById("prevPickle").textContent = `前日：${previous.pickle}`;
+
+            document.getElementById("prevGoogleToday").textContent = `前日：${previous.googleToday}`;
+            document.getElementById("prevCampaignCount").textContent = `前日：${previous.campaignCount}`;
+            document.getElementById("prevIceStock").textContent = `前日：${previous.iceStock}`;
+
+        });
+
+    function round(value) {
+        return Math.round(value * 10) / 10;
+    }
+    function copyReport() {
+
+
+        const breadcrumbs = getValue("breadcrumbs");
+        const rice = getValue("rice");
+        const breadcrumbsDate1 = document.getElementById("breadcrumbsDate1").value;
+        const breadcrumbsStock1 = getValue("breadcrumbsStock1");
+
+        const breadcrumbsDate2 = document.getElementById("breadcrumbsDate2").value;
+        const breadcrumbsStock2 = getValue("breadcrumbsStock2");
+
+        const breadcrumbsDate3 = document.getElementById("breadcrumbsDate3").value;
+        const breadcrumbsStock3 = getValue("breadcrumbsStock3");
+        const chili = getValue("chili");
+        const fig = getValue("fig");
+        const dressing = getValue("dressing");
+        const batter = getValue("batter");
+        const mentaiko = getValue("mentaiko");
+        const curry = getValue("curry");
+        const pickle = getValue("pickle");
+
+        const googleToday = Number(getValue("googleToday"));
+        const campaignCount = getValue("campaignCount");
+        const iceStock = getValue("iceStock");
+
+        const googleIncrease = googleToday - previous.googleToday;        const waLoin160 = Number(getValue("waLoin160"));
+        const waLoin130 = Number(getValue("waLoin130"));
+        const waRib200 = Number(getValue("waRib200"));
+        const waFillet60 = Number(getValue("waFillet60"));
+
+        const jxLoin160 = Number(getValue("jxLoin160"));
+        const jxRib200 = Number(getValue("jxRib200"));
+
+        const hayashiLoin160 = Number(getValue("hayashiLoin160"));
+        const hayashiRib200 = Number(getValue("hayashiRib200"));
+        const deliveryWaLoin = getValue("deliveryWaLoin");
+        const deliveryWaFillet = getValue("deliveryWaFillet");
+        const deliveryJxLoin = getValue("deliveryJxLoin");
+        const deliveryHayashiLoin = getValue("deliveryHayashiLoin");
+
+        const waLoinBefore = getValue("waLoinBefore");
+        const waLoinAfter = getValue("waLoinAfter");
+        const waFilletBefore = getValue("waFilletBefore");
+        const waFilletAfter = getValue("waFilletAfter");
+        const jxLoinBefore = getValue("jxLoinBefore");
+        const jxLoinAfter = getValue("jxLoinAfter");
+        const hayashiLoinBefore = getValue("hayashiLoinBefore");
+        const hayashiLoinAfter = getValue("hayashiLoinAfter");
+        const hayashiFilletBefore = getValue("hayashiFilletBefore");
+        const hayashiFilletAfter = getValue("hayashiFilletAfter");
+        const waLoinEquivalent =
+            round((waLoin160 + waLoin130 + waRib200) / 18);
+
+        const waFilletEquivalent =
+            round(waFillet60 / 5);
+
+        const jxLoinEquivalent =
+            round((jxLoin160 + jxRib200) / 18);
+
+        const hayashiLoinEquivalent =
+            round((hayashiLoin160 + hayashiRib200) / 18);
+        let report = "";
+
+        report += "【本日納品】\n";
+
+        report = addLine(report, "和ロース", deliveryWaLoin, "本");
+        report = addLine(report, "和フィレ", deliveryWaFillet, "本");
+
+        report += "\n";
+
+        report = addLine(report, "JXロース", deliveryJxLoin, "本");
+
+        report += "\n";
+
+        report = addLine(report, "林ロース", deliveryHayashiLoin, "本");
+
+        report += "\n【営業終了時点在庫】\n";
+
+        report += `和ロース(掃除前) ${waLoinBefore}本\n`;
+        report += `和ロース(掃除後) ${waLoinAfter}本\n\n`;
+
+        report += `和フィレ(掃除前) ${waFilletBefore}本\n`;
+        report += `和フィレ(掃除後) ${waFilletAfter}本\n\n`;
+
+        report += `JXロース(掃除前) ${jxLoinBefore}本\n`;
+        report += `JXロース(掃除後) ${jxLoinAfter}本\n\n`;
+
+        report += `林ロース(掃除前) ${hayashiLoinBefore}本\n`;
+        report += `林ロース(掃除後) ${hayashiLoinAfter}本\n\n`;
+
+
+        report += "\n【営業終了時点切り出し数】\n\n";
+
+// 和牛
+        report += `和ロース160g ${waLoin160}枚\n`;
+        report += `和ロース130g ${waLoin130}枚\n`;
+        report += `和リブ200g ${waRib200}枚\n`;
+        report += `合計和ロース ${waLoinEquivalent}本分相当\n\n`;
+
+        report += `和フィレ60g ${waFillet60}個\n`;
+        report += `合計和フィレ ${waFilletEquivalent}本分相当\n\n`;
+
+// JX
+        report += `JXロース160g ${jxLoin160}枚\n`;
+        report += `JXリブ200g ${jxRib200}枚\n`;
+        report += `合計JXロース ${jxLoinEquivalent}本分相当\n\n`;
+
+// 林
+        report += `林ロース160g ${hayashiLoin160}枚\n`;
+        report += `林リブ200g ${hayashiRib200}枚\n`;
+        report += `合計林ロース ${hayashiLoinEquivalent}本分相当\n`;
+
+        report += "\n【薬味等営業終了後在庫】\n";
+
+        report += `パン粉　　　${breadcrumbs}袋（前日${previous.breadcrumbs}袋）\n`;
+        report += `米　　　　　${rice}kg（前日${previous.rice}kg）\n`;
+        report += `あげがらし　${chili}個（前日${previous.chili}個）\n`;
+        report += `イチジク　　${fig}本（前日${previous.fig}本）\n`;
+        report += `人参ドレ　　${dressing}本（前日${previous.dressing}本）\n`;
+        report += `打ち粉　　　${batter}袋（前日${previous.batter}袋）\n`;
+        report += `明太子　　　${mentaiko}箱（前日${previous.mentaiko}箱）\n`;
+        report += `カレー　　　${curry}袋（前日${previous.curry}袋）\n`;
+        report += `福神漬け　　${pickle}袋（前日${previous.pickle}袋）\n`;
+
+        report += "\n【パン粉状況報告】\n";
+
+        if (breadcrumbsDate1 !== "")
+            report += `${breadcrumbsDate1}迄　冷蔵 ${breadcrumbsStock1}袋\n`;
+
+        if (breadcrumbsDate2 !== "")
+            report += `${breadcrumbsDate2}迄　冷蔵 ${breadcrumbsStock2}袋\n`;
+
+        if (breadcrumbsDate3 !== "")
+            report += `${breadcrumbsDate3}迄　冷蔵 ${breadcrumbsStock3}袋\n`;
+
+        report += "\n【Google件数】\n\n";
+        report += `Google：総口コミ数 ${googleToday}件（前日${previous.googleToday}件）\n`;
+        report += `前日から${googleIncrease}件増加\n\n`;
+        report += `キャンペーン提供数：${campaignCount}個\n`;
+        report += `店舗在庫数：${iceStock}個\n`;
+        navigator.clipboard.writeText(report)
+            .then(() => {
+
+                fetch("/save", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        breadcrumbs: breadcrumbs,
+                        rice: rice,
+                        chili: chili,
+                        fig: fig,
+                        dressing: dressing,
+                        batter: batter,
+                        mentaiko: mentaiko,
+                        curry: curry,
+                        pickle: pickle,
+
+                        googleToday: googleToday,
+                        googleYesterday: googleToday,
+                        campaignCount: campaignCount,
+                        iceStock: iceStock,
+
+                        waLoinDelivery: deliveryWaLoin,
+                        waLoinBefore: waLoinBefore,
+                        waLoinAfter: waLoinAfter,
+
+                        waFiletDelivery: deliveryWaFillet,
+                        waFiletBefore: waFilletBefore,
+                        waFiletAfter: waFilletAfter,
+
+                        jxLoinDelivery: deliveryJxLoin,
+                        jxLoinBefore: jxLoinBefore,
+                        jxLoinAfter: jxLoinAfter,
+
+                        hayashiLoinDelivery: deliveryHayashiLoin,
+                        hayashiLoinBefore: hayashiLoinBefore,
+                        hayashiLoinAfter: hayashiLoinAfter,
+
+                        lineReport: report
+                    })
+                });
+
+                fetch("/savePrevious", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        breadcrumbs: breadcrumbs,
+                        rice: rice,
+                        chili: chili,
+                        fig: fig,
+                        dressing: dressing,
+                        batter: batter,
+                        mentaiko: mentaiko,
+                        curry: curry,
+                        pickle: pickle,
+
+                        googleToday: googleToday,
+                        campaignCount: campaignCount,
+                        iceStock: iceStock,
+
+                        waLoinDelivery: deliveryWaLoin,
+                        waLoinBefore: waLoinBefore,
+                        waLoinAfter: waLoinAfter,
+
+                        waFiletDelivery: deliveryWaFillet,
+                        waFiletBefore: waFilletBefore,
+                        waFiletAfter: waFilletAfter,
+
+                        jxLoinDelivery: deliveryJxLoin,
+                        jxLoinBefore: jxLoinBefore,
+                        jxLoinAfter: jxLoinAfter,
+
+                        hayashiLoinDelivery: deliveryHayashiLoin,
+                        hayashiLoinBefore: hayashiLoinBefore,
+                        hayashiLoinAfter: hayashiLoinAfter
+                    })
+                });
+
+                alert("LINE報告をコピーしました。");
+            })
+            .catch(() => {
+                alert("コピーに失敗しました。");
+            });
+
+        function addLine(report, title, value, unit = "") {
+            return report + `${title} ${value}${unit}\n`;
+        }
+
+    }
+
+    const inputs = document.querySelectorAll("input");
+
+    inputs.forEach((input, index) => {
+
+        input.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                if (index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                    inputs[index + 1].select();
+                } else {
+                    document.querySelector(".copyButton").focus();
+                }
+
+            }
+
+        });
+
+    });
+</script>
+</body>
+</html>
